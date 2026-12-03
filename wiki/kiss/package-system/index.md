@@ -57,10 +57,10 @@ The build file is given two arguments. The destination directory (where
 artifacts should be installed) and the first field of the package's version
 file (verbatim).
 
-The build file is given a modified environment containing `DESTDIR`,
-`KISS_ROOT`, `GOPATH` and generic defaults for toolchain variables (if unset by
-the user). The toolchain defaults are as follows: `AR=ar, CC=cc, CXX=c++,
-NM=nm, RANLIB=ranlib`.
+The build file is given a modified environment containing `KISS_ROOT`, `GOPATH`
+and generic defaults for toolchain variables (if unset by the user). The
+toolchain defaults are as follows: `AR=ar, CC=cc, CXX=c++, NM=nm,
+RANLIB=ranlib`.
 
 Example shell-based build file:
 
@@ -73,7 +73,7 @@ Example shell-based build file:
         --prefix=/usr
     
     make
-    make install
+    make DESTDIR="$1" install
 
 
 ## [%[2.0]] File: `checksums`
